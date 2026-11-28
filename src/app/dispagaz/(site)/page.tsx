@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DispagazAppSpotlight } from "@/components/dispagaz/DispagazAppSpotlight";
 import { DispagazHero } from "@/components/dispagaz/DispagazHero";
 import {
   DispagazCTA,
@@ -64,6 +65,7 @@ export default function DispagazPage() {
       <DispagazHero />
       <DispagazSolutions />
       <DispagazFeatures />
+      <DispagazAppSpotlight />
       <DispagazDistribution />
       <DispagazCTA />
       <DispagazJsonLd />

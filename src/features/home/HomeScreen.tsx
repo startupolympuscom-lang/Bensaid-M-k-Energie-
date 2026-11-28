@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import mekouCouch from "@/assets/mekou/mekou-couch.png";
 import { ButtonLink } from "@/components/app/Button";
 import { ChoicePanel } from "@/components/app/ChoicePanel";
 import { ChevronRightIcon, StationIcon, TruckIcon } from "@/components/app/Icons";
@@ -34,10 +36,21 @@ export function HomeScreen() {
 
   return (
     <div className="mx-auto max-w-2xl">
-      <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.03em] sm:text-[2.25rem]">
-        Bonjour, {account.profile.firstName}
-      </h1>
-      <p className="mt-1.5 text-dz-muted">Comment pouvons-nous vous aider aujourd’hui ?</p>
+      <div className="flex items-end justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-[2rem] leading-tight font-bold tracking-[-0.03em] sm:text-[2.25rem]">
+            Bonjour, {account.profile.firstName}
+          </h1>
+          <p className="mt-1.5 text-dz-muted">Comment pouvons-nous vous aider aujourd’hui ?</p>
+        </div>
+        {/* Mekou ordering from his couch (decorative). */}
+        <Image
+          src={mekouCouch}
+          alt=""
+          sizes="140px"
+          className="-mb-3 h-24 w-auto shrink-0 sm:h-32"
+        />
+      </div>
 
       <WalletCard
         className="mt-8"

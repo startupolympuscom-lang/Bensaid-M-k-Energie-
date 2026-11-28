@@ -1,40 +1,40 @@
-import type { StaticImageData } from "next/image";
+import Image from "next/image";
+import mekouPlug from "@/assets/mekou/mekou-plug.png";
 import { EditorialSplit } from "@/components/sections/EditorialSplit";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
+import { mekouAlt } from "@/content/mekou";
 
 type SectorsProps = {
   id?: string;
   eyebrow: string;
   title: string;
   sectors: string[];
-  image: StaticImageData;
-  imageAlt: string;
 };
 
 /**
- * Sectors shown simply as text, separated by thin vertical rules.
+ * Sectors shown simply as text, separated by thin vertical rules, next to
+ * Mekou holding a plug (energy for every need).
  * The leading rule of each wrapped line is clipped by the wrapper, so the
  * separators always sit *between* items whatever the screen width.
  */
-export function Sectors({
-  id = "secteurs",
-  eyebrow,
-  title,
-  sectors,
-  image,
-  imageAlt,
-}: SectorsProps) {
+export function Sectors({ id = "secteurs", eyebrow, title, sectors }: SectorsProps) {
   const titleId = `${id}-title`;
 
   return (
     <EditorialSplit
       id={id}
       labelledBy={titleId}
-      image={image}
-      imageAlt={imageAlt}
       imagePosition="right"
-      aspectClassName="aspect-[16/9] sm:aspect-[2.4/1] lg:aspect-[2.6/1]"
-      objectPositionClassName="object-[30%_50%]"
+      visual={
+        <div className="relative isolate flex aspect-[4/3] items-end justify-center overflow-hidden rounded-media bg-gray-light bg-[radial-gradient(45%_55%_at_50%_60%,rgb(255_149_0/0.30),transparent_72%)] sm:aspect-[16/9] lg:aspect-[16/10]">
+          <Image
+            src={mekouPlug}
+            alt={mekouAlt.plug}
+            sizes="(min-width: 1024px) 380px, 60vw"
+            className="h-[88%] w-auto"
+          />
+        </div>
+      }
     >
       <SectionEyebrow>{eyebrow}</SectionEyebrow>
       <h2 id={titleId} className="type-h2 mt-6 max-w-[15ch]">

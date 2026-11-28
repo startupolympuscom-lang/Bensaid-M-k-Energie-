@@ -41,6 +41,7 @@ local development.
 | `QUOTE_TO_EMAIL`       | Quote form option A — recipient(s), comma-separated.                                           |
 | `QUOTE_FROM_EMAIL`     | Quote form option A — verified sender address.                                                 |
 | `QUOTE_WEBHOOK_URL`    | Quote form option B — endpoint receiving each request as JSON (Make, Zapier, n8n, CRM…).       |
+| `ANTHROPIC_API_KEY`    | Mekou AI — Claude API key (secret). Optional: without it Mekou uses its built-in answers.      |
 
 **Site URL resolution:** `NEXT_PUBLIC_SITE_URL` → `website` in `src/config/company.ts` → Vercel
 production URL → `http://localhost:3000`.
@@ -120,20 +121,24 @@ Server Action require the Node.js server, so a purely static export is not suppo
     │   │   │                            portefeuille (+ recharger) · points · adresses · profil ·
     │   │   │                            notifications — wrapped in the AppShell
     │   │   └── icon.png · apple-icon.png · opengraph-image.png · twitter-image.png
-    │   ├── not-found.tsx                404 page
+    │   ├── api/mekou/route.ts           Mekou AI endpoint (Claude when configured, built-in answers otherwise)
+    │   ├── not-found.tsx                404 page (with Mekou)
     │   ├── sitemap.ts · robots.ts       SEO routes
     │   ├── globals.css                  Design tokens (colours, type scale, spacing, motion)
     │   └── icon.png · apple-icon.png · favicon.ico · opengraph-image.png · twitter-image.png
     ├── assets/                          Web-ready raster assets (imported via next/image)
     │   ├── brand/                       Bensaid logo lockups and emblem
     │   ├── images/                      Editorial photography
-    │   └── dispagaz/                    Dispagaz logos (+ white variants) and dispenser photo
+    │   ├── dispagaz/                    Dispagaz logos (+ white variants) and dispenser photo
+    │   └── mekou/                       Mekou mascot pictures and chat avatar
     ├── components/
     │   ├── layout/                      Header, Footer, Logo, MenuToggle, useMobileMenu (shared)
     │   ├── sections/                    Hero, ActivitiesGrid, EditorialSplit, Sectors, About,
-    │   │                                Values, CTASection
+    │   │                                Values, CTASection, GasEveryday, SolarOffer, AskMekou
+    │   ├── mekou/                       MekouChat (chat panel + launcher), MekouMessage,
+    │   │                                AskMekouButton, openMekou()
     │   ├── dispagaz/                    DispagazHeader/Footer/Logo, DispagazHero, DashboardMockup,
-    │   │                                DispagazSwoosh, DispagazSections
+    │   │                                DispagazSwoosh, DispagazSections, DispagazAppSpotlight
     │   ├── graphics/                    HeroRibbon, CtaWave (inline SVG brand graphics)
     │   ├── contact/                     QuoteForm
     │   ├── seo/                         OrganizationJsonLd
@@ -153,7 +158,8 @@ Server Action require the Node.js server, so a purely static export is not suppo
     ├── content/                         All page copy (French), separate from presentation
     └── lib/                             Helpers: company formatting, site URL, metadata, quote logic
                                          and Server Action; lib/dispagaz: app formatting, labels,
-                                         routes and the useDemo store hook
+                                         routes and the useDemo store hook; lib/mekou: Mekou AI
+                                         knowledge base, system prompt and built-in answers
 ```
 
 ## Where company information is configured
@@ -244,18 +250,60 @@ into `src/assets/fonts/satoshi/` (gitignored) with `scripts/fetch-satoshi.mjs`. 
 to download them again. The build machine therefore needs access to `api.fontshare.com` and
 `cdn.fontshare.com` (Vercel has it by default).
 
+## Mekou, the mascot, and Mekou AI
+
+**Mekou** is the Bensaid Mek Énergie mascot. Each picture is used where its scene fits:
+
+| Picture                       | Used for                          | Where                                                                                                 |
+| ----------------------------- | --------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Mekou lifting a gas bottle    | Sections about GPL                | Homepage "Le gaz, simplement" (GPL card), Dispagaz landing "Distribution automatique"                 |
+| Mekou on his couch            | Ordering gas from home / delivery | Homepage (home-ordering card), Dispagaz landing "Application mobile", app login panel and home screen |
+| Mekou with the solar kit      | Sections about solar panels       | Homepage "Solutions solaires"                                                                         |
+| Mekou holding a plug          | Energy for every need             | "Nos secteurs" (homepage, À propos), 404 page ("page débranchée")                                     |
+| Mekou standing (hands on hip) | Mekou AI                          | "Demandez à Mekou" section (homepage, À propos), chat avatar, contact page card                       |
+
+Copy and alt texts live in `src/content/mekou.ts`.
+
+### Mekou AI ("Demander à Mekou")
+
+A chat assistant available on every page (floating button bottom-right; in the Dispagaz app it
+opens from **Profil → Aide**, as the bottom navigation sits where the button would be). Any
+element can open it — optionally with a question — via `openMekou()` /
+`<AskMekouButton question="…">`.
+
+- **What it knows:** `src/lib/mekou/knowledge.ts` gathers the website's own content
+  (`src/config/*`, `src/content/*`, the Dispagaz demo settings). Nothing is written by hand, so
+  answers follow the site when its content changes, and information the site doesn't give
+  (e-mail, exact address, opening hours, prices, delivery zones) is answered with "not on the
+  site — call us / request a quote".
+- **With `ANTHROPIC_API_KEY`:** `POST /api/mekou` streams an answer from Claude (`claude-opus-5-5`,
+  low effort, prompt-cached system prompt with the site's content, server-side fallback if the
+  model declines). The system prompt (`src/lib/mekou/prompt.ts`) restricts it to the site's
+  content, gives gas-leak safety instructions first, and keeps the demo app's prices and points
+  from being presented as real.
+- **Without it (or if the API is unavailable):** built-in answers from the same facts
+  (`src/lib/mekou/local.ts`, keyword matching, accents ignored). The assistant always answers.
+- **Limits:** 800 characters per question, last 12 messages sent, 20 questions per visitor per 10
+  minutes (best effort, per server instance). Conversations are kept only in the visitor's browser
+  tab (sessionStorage) — nothing is stored server-side.
+- **To enable the AI mode on Vercel:** Project → Settings → Environment Variables → add
+  `ANTHROPIC_API_KEY` (Production), then redeploy. The response header `x-mekou-mode` tells which
+  mode answered (`ai` or `local`).
+
 ## Where visual assets are stored
 
-| Location                              | Contents                                                                 |
-| ------------------------------------- | ------------------------------------------------------------------------ |
-| `Bensaid_Mek_Energie_Website_Assets/` | Original approved pack: logos, SVG graphics, photos, references, tokens. |
-| `src/assets/brand/`                   | Web derivatives of the logos (see below).                                |
-| `src/assets/images/`                  | Web derivatives of the photographs.                                      |
-| `src/components/graphics/`            | `HeroRibbon.tsx` and `CtaWave.tsx`: inline copies of `graphics/*.svg`.   |
-| `src/app/`                            | Favicon, app icons and the social sharing image.                         |
-| Repository root `Dispagaz *.png`      | Original Dispagaz logos and the 24/7 dispenser photo.                    |
-| `src/assets/dispagaz/`                | Web derivatives of the Dispagaz assets (see below).                      |
-| `src/app/dispagaz/`                   | Dispagaz app icons and social sharing image.                             |
+| Location                                                             | Contents                                                                 |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| `Bensaid_Mek_Energie_Website_Assets/`                                | Original approved pack: logos, SVG graphics, photos, references, tokens. |
+| `src/assets/brand/`                                                  | Web derivatives of the logos (see below).                                |
+| `src/assets/images/`                                                 | Web derivatives of the photographs.                                      |
+| `src/components/graphics/`                                           | `HeroRibbon.tsx` and `CtaWave.tsx`: inline copies of `graphics/*.svg`.   |
+| `src/app/`                                                           | Favicon, app icons and the social sharing image.                         |
+| Repository root `Dispagaz *.png`                                     | Original Dispagaz logos and the 24/7 dispenser photo.                    |
+| `src/assets/dispagaz/`                                               | Web derivatives of the Dispagaz assets (see below).                      |
+| `src/app/dispagaz/`                                                  | Dispagaz app icons and social sharing image.                             |
+| Repository root `*.png` (UUID names), `Mekou_Solar_Energy_Offer.png` | Original Mekou mascot pictures.                                          |
+| `src/assets/mekou/`                                                  | Web derivatives of the Mekou pictures (see below).                       |
 
 About the web derivatives (originals are never modified):
 
@@ -267,6 +315,10 @@ About the web derivatives (originals are never modified):
   blur placeholder.
 - **Dispagaz logos** — trimmed; `*-white.png` variants for dark backgrounds turn only the charcoal
   lettering/D white (orange flame untouched), matching the reversed logo of the Dispagaz design.
+- **Mekou** — transparent pictures trimmed and resized; the bottle picture's plain white background
+  (and the gaps between the arms) was made transparent, with its floor shadow kept as a soft
+  shadow; the solar banner's near-white background was flattened to pure white so it blends into
+  the page. The mascot itself is unchanged. `mekou-avatar.png` is a crop of the head for the chat.
 - **SVG graphics** — `hero-ribbon.svg` and `cta-wave.svg` are inlined as React components (same
   paths and gradients, namespaced IDs). If a source SVG changes, mirror the change in
   `src/components/graphics/`.

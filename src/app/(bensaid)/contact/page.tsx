@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import mekouAvatar from "@/assets/mekou/mekou-avatar.png";
 import { QuoteForm } from "@/components/contact/QuoteForm";
+import { AskMekouButton } from "@/components/mekou/AskMekouButton";
 import { MailIcon, PhoneIcon, PinIcon } from "@/components/ui/Icons";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { contactPage } from "@/content/contact";
+import { mekou } from "@/content/mekou";
 import { getAddressLine, getEmail, getPhones } from "@/lib/company";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -73,6 +77,23 @@ export default function ContactPage() {
               </div>
             ) : null}
           </dl>
+
+          <div className="mt-10 flex items-center gap-4 rounded-card bg-gray-light p-5">
+            <span className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-full bg-orange/15 ring-1 ring-orange/30">
+              <Image src={mekouAvatar} alt="" fill sizes="56px" className="object-cover" />
+            </span>
+            <div className="min-w-0">
+              <p className="font-heading text-[0.9375rem] font-semibold text-ink">
+                Une question rapide ?
+              </p>
+              <p className="text-[0.9375rem] text-ink-muted">
+                {mekou.assistantName} vous répond tout de suite.
+              </p>
+              <AskMekouButton className="mt-1.5 font-heading text-[0.9375rem] font-medium text-ink underline decoration-orange decoration-2 underline-offset-[6px] hover:decoration-orange-deep">
+                {mekou.askLabel}
+              </AskMekouButton>
+            </div>
+          </div>
         </div>
 
         <div id="devis" className="lg:col-span-7">

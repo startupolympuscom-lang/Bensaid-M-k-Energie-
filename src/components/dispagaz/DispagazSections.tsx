@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import dispenser from "@/assets/dispagaz/distributeur-automatique.jpg";
+import mekouLpg from "@/assets/mekou/mekou-lpg.png";
 import { DispagazSwoosh } from "@/components/dispagaz/DispagazSwoosh";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,6 +13,7 @@ import {
   dispagazFeatures,
   dispagazSolutions,
 } from "@/content/dispagaz";
+import { mekouAlt } from "@/content/mekou";
 import { cn } from "@/lib/cn";
 
 /** "Nos solutions" — three solution cards, the ERP featured. */
@@ -109,13 +111,13 @@ export function DispagazFeatures() {
   );
 }
 
-/** "Distribution automatique 24/7" — the dispenser photograph and how it works. */
+/** "Distribution automatique 24/7" — the dispenser photograph (with Mekou) and how it works. */
 export function DispagazDistribution() {
   const { id, eyebrow, title, description, steps, image } = dispagazDistribution;
   return (
     <section id={id} aria-labelledby={`${id}-title`} className="section-pt">
       <div className="container-page grid items-center gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-x-10">
-        <Reveal className="lg:col-span-7">
+        <Reveal className="relative lg:col-span-7">
           <div className="relative aspect-[4/3] overflow-hidden rounded-media bg-gray-light">
             <Image
               src={dispenser}
@@ -127,6 +129,13 @@ export function DispagazDistribution() {
               className="object-cover"
             />
           </div>
+          {/* Mekou, the mascot, stands at the corner with a bottle. */}
+          <Image
+            src={mekouLpg}
+            alt={mekouAlt.lpg}
+            sizes="(min-width: 1024px) 160px, 110px"
+            className="absolute -right-2 -bottom-6 h-[46%] w-auto drop-shadow-[0_18px_24px_rgb(23_27_29/0.28)] sm:-right-5 lg:-right-8 lg:-bottom-8 lg:h-[52%]"
+          />
         </Reveal>
 
         <Reveal delay={90} className="lg:col-span-5">

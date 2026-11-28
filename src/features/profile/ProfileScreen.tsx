@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/app/Button";
+import { appButtonClasses, Button } from "@/components/app/Button";
 import { Select } from "@/components/app/Field";
 import { ChevronRightIcon, LogoutIcon } from "@/components/app/Icons";
 import { Modal } from "@/components/app/Overlay";
 import { PageTitle } from "@/components/app/States";
 import { useToast } from "@/components/app/Toast";
+import { AskMekouButton } from "@/components/mekou/AskMekouButton";
 import { ProfileFields } from "@/features/profile/ProfileFields";
 import { paymentMethodLabels } from "@/lib/dispagaz/labels";
 import { appRoutes } from "@/lib/dispagaz/routes";
@@ -145,6 +146,13 @@ export function ProfileScreen() {
             </span>
           ))}
         </div>
+      </Section>
+
+      <Section title="Aide">
+        <p className="mb-4 text-[0.9375rem] text-dz-muted">
+          Une question sur Dispagaz ou sur Bensaid Mek Énergie ? Mekou, notre mascotte, vous répond.
+        </p>
+        <AskMekouButton className={appButtonClasses("tertiary")}>Demander à Mekou</AskMekouButton>
       </Section>
 
       <Section title="Démonstration">

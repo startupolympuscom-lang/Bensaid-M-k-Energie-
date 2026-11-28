@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import gasStorage from "@/assets/images/gas-storage.jpg";
-import solar from "@/assets/images/solar.jpg";
 import { ActivitiesGrid } from "@/components/sections/ActivitiesGrid";
+import { AskMekou } from "@/components/sections/AskMekou";
 import { CTASection } from "@/components/sections/CTASection";
 import { Sectors } from "@/components/sections/Sectors";
 import { Values } from "@/components/sections/Values";
@@ -66,13 +66,9 @@ export default function AboutPage() {
 
       <Values {...aboutPage.values} />
 
-      <Sectors
-        eyebrow={sectorsSection.eyebrow}
-        title={sectorsSection.title}
-        sectors={sectors}
-        image={solar}
-        imageAlt={sectorsSection.image.alt}
-      />
+      <Sectors eyebrow={sectorsSection.eyebrow} title={sectorsSection.title} sectors={sectors} />
+
+      <AskMekou />
 
       <CTASection {...ctaSection} />
     </>

@@ -5,14 +5,18 @@ type SectionEyebrowProps = {
   className?: string;
   /** Render as a different element when semantics require it. */
   as?: "p" | "span" | "div";
-  /** "accent": orange label (Dispagaz); "onDark": light label for dark surfaces. */
-  tone?: "default" | "accent" | "onDark";
+  /**
+   * "accent": orange label (Dispagaz); "onDark": light label for dark surfaces;
+   * "onSurface": darker gray for light-gray panels (keeps AA contrast).
+   */
+  tone?: "default" | "accent" | "onDark" | "onSurface";
 };
 
 const tones = {
   default: "text-ink-subtle",
   accent: "text-orange-text",
   onDark: "text-white/70",
+  onSurface: "text-ink-muted",
 };
 
 /**
@@ -37,7 +41,7 @@ export function SectionEyebrow({
         aria-hidden="true"
         className={cn(
           "h-0.5 w-7 shrink-0 rounded-full",
-          tone === "default" ? "bg-orange" : "bg-orange-deep",
+          tone === "default" || tone === "onSurface" ? "bg-orange" : "bg-orange-deep",
         )}
       />
       <span>{children}</span>
