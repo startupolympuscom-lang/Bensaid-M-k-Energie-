@@ -6,8 +6,10 @@ import { cn } from "@/lib/cn";
 type EditorialSplitProps = {
   id?: string;
   labelledBy?: string;
-  image: StaticImageData;
-  imageAlt: string;
+  image?: StaticImageData;
+  imageAlt?: string;
+  /** Replaces the photograph (e.g. a mascot illustration). */
+  visual?: ReactNode;
   imagePosition?: "left" | "right";
   /** Aspect ratio classes for the photograph container. */
   aspectClassName?: string;
@@ -24,7 +26,8 @@ export function EditorialSplit({
   id,
   labelledBy,
   image,
-  imageAlt,
+  imageAlt = "",
+  visual,
   imagePosition = "left",
   aspectClassName = "aspect-[16/10] sm:aspect-[2/1]",
   objectPositionClassName = "object-center",
@@ -40,19 +43,26 @@ export function EditorialSplit({
             imageRight ? "lg:order-2 lg:col-span-7 lg:col-start-6" : "lg:col-span-6 lg:col-start-1",
           )}
         >
-          <div
-            className={cn("relative overflow-hidden rounded-media bg-gray-light", aspectClassName)}
-          >
-            <Image
-              src={image}
-              alt={imageAlt}
-              fill
-              placeholder="blur"
-              quality={85}
-              sizes="(min-width: 1440px) 720px, (min-width: 1024px) 52vw, 100vw"
-              className={cn("object-cover", objectPositionClassName)}
-            />
-          </div>
+          {visual ?? (
+            <div
+              className={cn(
+                "relative overflow-hidden rounded-media bg-gray-light",
+                aspectClassName,
+              )}
+            >
+              {image ? (
+                <Image
+                  src={image}
+                  alt={imageAlt}
+                  fill
+                  placeholder="blur"
+                  quality={85}
+                  sizes="(min-width: 1440px) 720px, (min-width: 1024px) 52vw, 100vw"
+                  className={cn("object-cover", objectPositionClassName)}
+                />
+              ) : null}
+            </div>
+          )}
         </Reveal>
 
         <Reveal

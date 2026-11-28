@@ -1,6 +1,7 @@
 import type { Viewport } from "next";
 import { DispagazFooter } from "@/components/dispagaz/DispagazFooter";
 import { DispagazHeader } from "@/components/dispagaz/DispagazHeader";
+import { MekouChat } from "@/components/mekou/MekouChat";
 
 export const viewport: Viewport = {
   themeColor: "#101214",
@@ -15,6 +16,7 @@ export default function DispagazLayout({ children }: LayoutProps<"/dispagaz">) {
         {children}
       </main>
       <DispagazFooter />
+      <MekouChat />
     </>
   );
 }

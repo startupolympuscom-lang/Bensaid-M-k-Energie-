@@ -31,9 +31,6 @@ export const sectorsSection = {
   id: "secteurs",
   eyebrow: "Nos secteurs",
   title: "Des solutions pour tous les besoins.",
-  image: {
-    alt: "Rangées de panneaux solaires photovoltaïques face au soleil couchant",
-  },
 };
 
 export const aboutSection = {

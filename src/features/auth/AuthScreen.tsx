@@ -1,14 +1,17 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
+import mekouCouch from "@/assets/mekou/mekou-couch.png";
 import { AppLogo } from "@/components/app/AppLogo";
 import { Button } from "@/components/app/Button";
 import { Checkbox, Input } from "@/components/app/Field";
 import { Modal } from "@/components/app/Overlay";
 import { LoadingState } from "@/components/app/States";
 import { DispagazSwoosh } from "@/components/dispagaz/DispagazSwoosh";
+import { mekouAlt } from "@/content/mekou";
 import { appRoutes } from "@/lib/dispagaz/routes";
 import { useAccount } from "@/lib/dispagaz/useDemo";
 import {
@@ -102,6 +105,12 @@ export function AuthScreen({ mode }: { mode: "login" | "signup" }) {
           className="dz-drift pointer-events-none absolute inset-x-0 top-0 -z-10 h-[58%] w-full opacity-95"
         />
         <AppLogo tone="onDark" className="h-9" href="/dispagaz" />
+        <Image
+          src={mekouCouch}
+          alt={mekouAlt.couch}
+          sizes="(min-width: 1280px) 400px, 320px"
+          className="mx-auto my-8 h-auto w-[72%] max-w-[25rem]"
+        />
         <div className="max-w-md">
           <p className="text-[2.6rem] leading-[1.08] font-bold tracking-[-0.03em]">
             Votre GPL, en quelques gestes.

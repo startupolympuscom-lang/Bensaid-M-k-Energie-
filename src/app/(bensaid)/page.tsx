@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import gasStorage from "@/assets/images/gas-storage.jpg";
-import solar from "@/assets/images/solar.jpg";
 import { About } from "@/components/sections/About";
+import { AskMekou } from "@/components/sections/AskMekou";
 import { ActivitiesGrid } from "@/components/sections/ActivitiesGrid";
 import { CTASection } from "@/components/sections/CTASection";
 import { EditorialSplit } from "@/components/sections/EditorialSplit";
+import { GasEveryday } from "@/components/sections/GasEveryday";
 import { Hero } from "@/components/sections/Hero";
 import { Sectors } from "@/components/sections/Sectors";
+import { SolarOffer } from "@/components/sections/SolarOffer";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
 import { activities, sectors } from "@/content/activities";
 import {
@@ -34,6 +36,10 @@ export default function HomePage() {
         activities={activities}
       />
 
+      <GasEveryday />
+
+      <SolarOffer />
+
       <EditorialSplit
         id={engagementSection.id}
         labelledBy={`${engagementSection.id}-title`}
@@ -55,11 +61,11 @@ export default function HomePage() {
         eyebrow={sectorsSection.eyebrow}
         title={sectorsSection.title}
         sectors={sectors}
-        image={solar}
-        imageAlt={sectorsSection.image.alt}
       />
 
       <About {...aboutSection} />
+
+      <AskMekou />
 
       <CTASection {...ctaSection} />
     </>
