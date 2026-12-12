@@ -58,7 +58,7 @@ const intents: Intent[] = [
     id: "price",
     keywords: ["prix", "tarif", "tarifs", "cout", "combien", "devis", "cher"],
     answer: () =>
-      `Nos tarifs ne sont pas publiés sur le site : ils sont établis sur devis selon votre besoin. Vous pouvez ${quoteLink()} ou appeler le ${phonesLine()}.`,
+      `Les tarifs du GPL, des gaz industriels et du solaire sont établis sur devis : vous pouvez ${quoteLink()} ou appeler le ${phonesLine()}. Les groupes électrogènes (à partir de ${f.catalog.generatorsFrom}) et les solutions biomasse ont des prix indicatifs sur la page [Produits et prix](${f.catalog.href}).`,
   },
   {
     id: "hours",
@@ -178,6 +178,61 @@ const intents: Intent[] = [
       `${f.dispagaz.distribution.description}\n${f.dispagaz.distribution.steps
         .map((s) => `- **${s.title}** : ${s.description}`)
         .join("\n")}`,
+  },
+  {
+    id: "generators",
+    keywords: [
+      "groupe electrogene",
+      "groupes electrogenes",
+      "electrogene",
+      "electrogenes",
+      "generateur",
+      "generatrice",
+      "kva",
+      "coupure",
+      "coupures",
+      "secours",
+      "inverter",
+      "diesel",
+      "insonorise",
+    ],
+    answer: () =>
+      `Nous proposons ${f.catalog.generators.length} types de groupes électrogènes :\n${f.catalog.generators
+        .map((g) => `- **${g.name}** (${g.powerRange}) : à partir de ${g.from}`)
+        .join(
+          "\n",
+        )}\nDétails et prix sur la page [Produits et prix](/produits#groupes-electrogenes). Prix indicatifs hors taxes ; pour un prix ferme, [demandez un devis](/contact?besoin=groupes-electrogenes#devis).`,
+  },
+  {
+    id: "biomass",
+    keywords: [
+      "biomasse",
+      "cogeneration",
+      "chaudiere",
+      "chaudieres",
+      "granules",
+      "pellets",
+      "grignons",
+      "bois",
+      "chauffage",
+      "chaleur",
+    ],
+    answer: () =>
+      `Nos solutions biomasse produisent de la chaleur et de l’électricité à partir de ${f.catalog.biomassFuels
+        .join(", ")
+        .toLowerCase()} :\n${f.catalog.biomass
+        .map((b) => `- **${b.name}** (${b.output.toLowerCase()}) : à partir de ${b.from}`)
+        .join(
+          "\n",
+        )}\nDétails sur la page [Produits et prix](/produits#biomasse). Pour dimensionner votre projet, [demandez un devis](/contact?besoin=biomasse#devis).`,
+  },
+  {
+    id: "partners",
+    keywords: ["partenaire", "partenaires", "fournisseur", "fournisseurs", "vivo", "somap"],
+    answer: () =>
+      f.partners.length
+        ? `Nos partenaires : ${f.partners.join(" et ")}. Vous les retrouvez dans la section « Nos partenaires » de la [page d’accueil](/#partenaires).`
+        : `Les partenaires ne sont pas encore indiqués sur le site. Notre équipe peut vous renseigner au ${phonesLine()}.`,
   },
   {
     id: "dispagaz",
@@ -307,7 +362,7 @@ const intents: Intent[] = [
       "produits",
     ],
     answer: () =>
-      `${f.company.name} réunit quatre métiers :\n${f.activities
+      `${f.company.name} réunit ${f.activities.length} métiers :\n${f.activities
         .map((a) => `- **${a.title}** : ${a.description}`)
         .join("\n")}\nPour un projet, vous pouvez ${quoteLink()}.`,
   },

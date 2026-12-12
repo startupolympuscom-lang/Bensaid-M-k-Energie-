@@ -5,7 +5,9 @@ import { AskMekou } from "@/components/sections/AskMekou";
 import { ActivitiesGrid } from "@/components/sections/ActivitiesGrid";
 import { CTASection } from "@/components/sections/CTASection";
 import { EditorialSplit } from "@/components/sections/EditorialSplit";
+import { EquipmentTeaser } from "@/components/sections/EquipmentTeaser";
 import { GasEveryday } from "@/components/sections/GasEveryday";
+import { Partners } from "@/components/sections/Partners";
 import { Hero } from "@/components/sections/Hero";
 import { Sectors } from "@/components/sections/Sectors";
 import { SolarOffer } from "@/components/sections/SolarOffer";
@@ -38,6 +40,8 @@ export default function HomePage() {
 
       <GasEveryday />
 
+      <EquipmentTeaser />
+
       <SolarOffer />
 
       <EditorialSplit
@@ -55,6 +59,8 @@ export default function HomePage() {
         </h2>
         <p className="type-lead mt-6 max-w-[30rem]">{engagementSection.description}</p>
       </EditorialSplit>
+
+      <Partners />
 
       <Sectors
         id={sectorsSection.id}

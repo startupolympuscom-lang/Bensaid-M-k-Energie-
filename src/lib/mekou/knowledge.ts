@@ -1,5 +1,14 @@
+import {
+  biomassFuels,
+  biomassSystems,
+  fromPrice,
+  generatorServices,
+  generatorTypes,
+  priceNote,
+} from "@/config/catalog";
 import { company } from "@/config/company";
 import { dispagaz } from "@/config/dispagaz";
+import { partners } from "@/config/partners";
 import { aboutPage } from "@/content/about";
 import { activities, sectors } from "@/content/activities";
 import {
@@ -10,10 +19,12 @@ import {
 } from "@/content/dispagaz";
 import { aboutSection, engagementSection } from "@/content/home";
 import { mekou } from "@/content/mekou";
+import { productsPage } from "@/content/products";
 import { demoConfig } from "@/data/config";
 import { getAddressLine, getEmail, getPhones, isProvided } from "@/lib/company";
 import { formatMAD } from "@/lib/dispagaz/format";
 import { paymentMethodLabels } from "@/lib/dispagaz/labels";
+import { formatPrice } from "@/lib/price";
 import { QUOTE_NEEDS } from "@/lib/quote";
 
 /**
@@ -65,12 +76,45 @@ export const mekouFacts = {
     reservationHours: demoConfig.reservationHours,
     paymentMethods: Object.values(paymentMethodLabels),
   },
+  partners: partners.map((p) => p.name),
+  catalog: {
+    href: "/produits",
+    priceNote,
+    generators: generatorTypes.map((t) => ({
+      id: t.id,
+      name: t.name,
+      description: t.description,
+      fuel: t.fuel,
+      powerRange: t.powerRange,
+      phase: t.phase,
+      from: formatPrice(fromPrice(t.models)),
+      models: t.models.map(
+        (m) => `${m.rating}${m.detail ? ` (${m.detail})` : ""} : ${formatPrice(m.price)}`,
+      ),
+    })),
+    generatorServices: generatorServices.map(
+      (sv) =>
+        `${sv.name} : ${sv.price === null ? "sur devis" : `à partir de ${formatPrice(sv.price)}${sv.unit ? ` ${sv.unit}` : ""}`}`,
+    ),
+    generatorsFrom: formatPrice(fromPrice(generatorTypes.flatMap((t) => t.models))),
+    biomass: biomassSystems.map((b) => ({
+      id: b.id,
+      name: b.name,
+      description: b.description,
+      output: b.output,
+      from: formatPrice(fromPrice(b.models)),
+      models: b.models.map(
+        (m) => `${m.rating}${m.detail ? ` (${m.detail})` : ""} : ${formatPrice(m.price)}`,
+      ),
+    })),
+    biomassFuels,
+  },
   /** Information the site does not give: Mekou says so instead of guessing. */
   notOnSite: [
     ...(getEmail() ? [] : ["l’adresse e-mail"]),
     ...(isProvided(company.address.street) ? [] : ["le numéro et la rue exacts de l’adresse"]),
     "les horaires d’ouverture",
-    "les tarifs (ils sont communiqués sur devis)",
+    "les tarifs du GPL, des gaz industriels et du solaire (ils sont communiqués sur devis)",
     "les zones de livraison",
     "les offres d’emploi",
   ],
@@ -93,7 +137,7 @@ ${f.aboutIntro.join("\n\n")}
 
 Notre engagement : ${f.engagement}
 
-## Activités (4 métiers)
+## Activités (${f.activities.length} métiers)
 ${list(f.activities.map((a) => `${a.title} : ${a.description}`))}
 
 ## Secteurs servis
@@ -110,6 +154,7 @@ ${f.company.email ? `- E-mail : ${f.company.email}` : ""}
 
 ## Pages du site
 - Accueil : /
+- Produits et prix (groupes électrogènes, biomasse) : /produits
 - À propos : /a-propos
 - Contact et devis : /contact
 - Dispagaz (produit) : /dispagaz
@@ -134,6 +179,33 @@ Démonstration de Dispagaz pour les distributeurs : formulaire de devis (${f.dis
 Les particuliers y commandent leur bouteille de GPL depuis chez eux : livraison à domicile ou retrait dans un point Dispagaz (bouteille réservée ${f.app.reservationHours} h, code de retrait). ${f.app.stores} ; en attendant, une version web de démonstration est disponible : ${f.app.href}.
 Moyens de paiement proposés dans la démo : ${f.app.paymentMethods.join(", ")}.
 Important : c’est une démonstration. Les marques, les prix (par exemple les frais de livraison de ${f.app.deliveryFee}), les points Dispagaz et les paiements y sont fictifs ; aucun paiement réel n’est effectué et aucune commande réelle n’est passée.
+
+## Produits et prix indicatifs (page /produits)
+${f.catalog.priceNote}
+
+### Groupes électrogènes (à partir de ${f.catalog.generatorsFrom})
+${f.catalog.generators
+  .map(
+    (g) =>
+      `- ${g.name} (${g.fuel}, ${g.powerRange}, ${g.phase}) : ${g.description} Modèles : ${g.models.join(" ; ")}. Lien : /produits#${g.id}`,
+  )
+  .join("\n")}
+Options et services : ${f.catalog.generatorServices.join(" ; ")}.
+${productsPage.sizing.title} ${productsPage.sizing.intro} ${productsPage.sizing.rows.map((r) => `${r.need} : ${r.power}`).join(" ; ")}.
+Devis groupe électrogène : /contact?besoin=groupes-electrogenes#devis
+
+### Biomasse : chaleur et électricité
+${f.catalog.biomass
+  .map(
+    (b) =>
+      `- ${b.name} (${b.output}) : ${b.description} Modèles : ${b.models.join(" ; ")}. Lien : /produits#${b.id}`,
+  )
+  .join("\n")}
+Combustibles : ${f.catalog.biomassFuels.join(", ")}.
+Devis biomasse : /contact?besoin=biomasse#devis
+
+## Partenaires
+${f.partners.length ? f.partners.join(", ") : "Aucun partenaire indiqué."} (section « Nos partenaires » de la page d’accueil).
 
 ## Mekou
 ${mekou.name} est ${mekou.role}. Il répond aux questions des visiteurs sous le nom « ${mekou.assistantName} ».

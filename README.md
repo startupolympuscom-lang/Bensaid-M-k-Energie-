@@ -110,6 +110,7 @@ Server Action require the Node.js server, so a purely static export is not suppo
     │   ├── (bensaid)/                   Corporate pages (route group: URLs unchanged)
     │   │   ├── layout.tsx               Bensaid header + footer
     │   │   ├── page.tsx                 Homepage
+    │   │   ├── produits/page.tsx        Products & indicative prices (generators, biomass)
     │   │   ├── a-propos/page.tsx        About page
     │   │   └── contact/page.tsx         Contact & quote page
     │   ├── dispagaz/                    Dispagaz® ecosystem
@@ -155,6 +156,8 @@ Server Action require the Node.js server, so a purely static export is not suppo
     ├── data/                            Web app mock data (products, distributors, config, seed)
     ├── config/company.ts                ⭐ Official company information (single source of truth)
     ├── config/dispagaz.ts               Dispagaz links (demo, app login, video)
+    ├── config/catalog.ts                Products and indicative prices (generators, biomass)
+    ├── config/partners.ts               Partner logos
     ├── content/                         All page copy (French), separate from presentation
     └── lib/                             Helpers: company formatting, site URL, metadata, quote logic
                                          and Server Action; lib/dispagaz: app formatting, labels,
@@ -249,6 +252,25 @@ committed**: `npm run dev` and `npm run build` first download them from the offi
 into `src/assets/fonts/satoshi/` (gitignored) with `scripts/fetch-satoshi.mjs`. Run `npm run fonts`
 to download them again. The build machine therefore needs access to `api.fontshare.com` and
 `cdn.fontshare.com` (Vercel has it by default).
+
+## Products, prices and partners
+
+- **`/produits`** lists the equipment the company distributes, with indicative prices:
+  - **Groupes électrogènes**, 7 types: portable essence, inverter silencieux, bi-carburant
+    essence / GPL, diesel châssis ouvert, diesel insonorisé (20–200 kVA+), gaz stationnaire (GPL),
+    mobile sur remorque. Then options and services: automatic transfer switch, installation,
+    maintenance.
+  - **Biomasse**: cogeneration units (heat + electricity, 20–250+ kWe) and biomass boilers (heat),
+    with a "how cogeneration works" diagram and the accepted fuels.
+- **All products and prices live in `src/config/catalog.ts`.** Edit a price there and it changes on
+  the page, the homepage teaser and in Mekou AI. `price: null` shows "Sur devis".
+  ⚠️ The prices are **suggested entry prices** (MAD, excluding VAT, transport and installation)
+  estimated from late-2026 market ranges; confirm them against supplier price lists.
+- **Partners** (homepage "Nos partenaires"): `src/config/partners.ts`, logos in
+  `src/assets/partners` (originals at the repository root). Add a logo and one line to add a
+  partner; the section is hidden when the list is empty.
+- The two new activities (Groupes électrogènes, Biomasse) are in `src/content/activities.ts`, so
+  the activity grid, the About page and the quote form's "Besoin" list include them.
 
 ## Mekou, the mascot, and Mekou AI
 
