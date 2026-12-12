@@ -2,12 +2,12 @@ import { company } from "@/config/company";
 
 export const aboutPage = {
   metaTitle: "À propos",
-  metaDescription: `${company.name}, entreprise marocaine multiservice de l’énergie basée à ${company.address.city} : distribution de GPL, gaz industriels, solutions solaires et services énergétiques.`,
+  metaDescription: `${company.name}, entreprise marocaine multiservice de l’énergie basée à ${company.address.city} : distribution de GPL, gaz industriels, groupes électrogènes, solutions solaires, biomasse et services énergétiques.`,
   eyebrow: "À propos",
   title: company.name,
   intro: [
-    `${company.name} est une entreprise marocaine multiservice de l’énergie, basée à ${company.address.city}. Elle accompagne particuliers, professionnels et industriels à travers quatre métiers complémentaires.`,
-    "De la distribution de butane et de propane à la fourniture de gaz techniques, de l’installation de systèmes solaires au conseil énergétique, nous réunissons sous une même enseigne les solutions dont nos clients ont besoin au quotidien et pour préparer leur transition énergétique.",
+    `${company.name} est une entreprise marocaine multiservice de l’énergie, basée à ${company.address.city}. Distributeur d’énergie, elle accompagne particuliers, professionnels et industriels à travers six métiers complémentaires.`,
+    "De la distribution de butane et de propane à la fourniture de gaz techniques, des groupes électrogènes aux systèmes solaires et à la biomasse, jusqu’au conseil énergétique, nous réunissons sous une même enseigne les solutions dont nos clients ont besoin au quotidien et pour préparer leur transition énergétique.",
   ],
   image: {
     alt: "Sphères de stockage de gaz au lever du soleil, marquées de l’emblème Bensaid Mek Énergie",
@@ -15,7 +15,7 @@ export const aboutPage = {
   activities: {
     id: "metiers",
     eyebrow: "Nos métiers",
-    title: "Quatre expertises, un seul interlocuteur.",
+    title: "Six expertises, un seul interlocuteur.",
   },
   values: {
     eyebrow: "Nos valeurs",

@@ -8,6 +8,7 @@ export type NavItem = {
 export const mainNavigation: NavItem[] = [
   { label: "Accueil", href: "/", match: "/" },
   { label: "Nos activités", href: "/#activites" },
+  { label: "Produits", href: "/produits", match: "/produits" },
   { label: "À propos", href: "/a-propos", match: "/a-propos" },
   { label: "Contact", href: "/contact", match: "/contact" },
 ];

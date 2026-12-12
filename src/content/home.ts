@@ -38,10 +38,27 @@ export const aboutSection = {
   eyebrow: "À propos",
   title: company.name,
   paragraphs: [
-    `${company.name} est une entreprise marocaine multiservice de l’énergie, basée à ${company.address.city}. Elle réunit quatre métiers complémentaires : la distribution de GPL, la fourniture de gaz industriels, les solutions solaires et les services énergétiques.`,
+    `${company.name} est une entreprise marocaine multiservice de l’énergie, basée à ${company.address.city}. Distributeur d’énergie, elle réunit six métiers complémentaires : la distribution de GPL, la fourniture de gaz industriels, les groupes électrogènes, les solutions solaires, la biomasse et les services énergétiques.`,
     "Un interlocuteur unique pour accompagner particuliers, professionnels et industriels, du quotidien jusqu’à la transition énergétique.",
   ],
   link: { label: "En savoir plus", href: "/a-propos" },
+};
+
+export const equipmentSection = {
+  id: "equipements",
+  eyebrow: "Équipements",
+  title: "Produire votre propre énergie.",
+  description:
+    "Groupes électrogènes pour ne jamais manquer de courant, biomasse pour produire chaleur et électricité : découvrez nos équipements et leurs prix indicatifs.",
+  cta: { label: "Voir les produits et les prix", href: "/produits" },
+};
+
+export const partnersSection = {
+  id: "partenaires",
+  eyebrow: "Partenaires",
+  title: "Nos partenaires.",
+  description:
+    "Nous travaillons aux côtés d’acteurs de l’énergie pour garantir à nos clients un approvisionnement fiable.",
 };
 
 export const ctaSection = {

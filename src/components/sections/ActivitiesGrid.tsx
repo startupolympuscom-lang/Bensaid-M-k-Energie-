@@ -1,3 +1,4 @@
+import { TextLink } from "@/components/ui/Button";
 import { ChemText } from "@/components/ui/RichText";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionEyebrow } from "@/components/ui/SectionEyebrow";
@@ -13,7 +14,7 @@ type ActivitiesGridProps = {
   headingLevel?: "h2" | "h3";
 };
 
-/** Four text-first activity cards, differentiated only by a short accent line. */
+/** Text-first activity cards, differentiated only by a short accent line. */
 export function ActivitiesGrid({
   id,
   eyebrow,
@@ -34,7 +35,12 @@ export function ActivitiesGrid({
           </Heading>
         </Reveal>
 
-        <ul className="mt-11 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5">
+        <ul
+          className={cn(
+            "mt-11 grid gap-4 sm:grid-cols-2 lg:mt-14 lg:gap-5",
+            activities.length % 3 === 0 ? "lg:grid-cols-3" : "lg:grid-cols-4",
+          )}
+        >
           {activities.map((activity, index) => (
             <Reveal
               as="li"
@@ -50,9 +56,15 @@ export function ActivitiesGrid({
                 )}
               />
               <CardHeading className="type-h3 mt-6 sm:mt-8 lg:mt-10">{activity.title}</CardHeading>
-              <p className="mt-3 max-w-[24ch] text-base leading-relaxed text-ink-muted xl:text-[1.0625rem]">
+              <p className="mt-3 max-w-[26ch] text-base leading-relaxed text-ink-muted xl:text-[1.0625rem]">
                 <ChemText>{activity.description}</ChemText>
               </p>
+              {activity.href ? (
+                <TextLink href={activity.href} className="mt-auto self-start pt-6">
+                  Voir les prix
+                  <span className="sr-only"> — {activity.title}</span>
+                </TextLink>
+              ) : null}
             </Reveal>
           ))}
         </ul>

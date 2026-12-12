@@ -34,7 +34,7 @@ export const company = {
 
   /** Short description reused for SEO and structured data. */
   description:
-    "Distribution de GPL, gaz industriels, solutions solaires et services énergétiques pour les particuliers, les professionnels et les industries au Maroc.",
+    "Distribution de GPL, gaz industriels, groupes électrogènes, solutions solaires, biomasse et services énergétiques pour les particuliers, les professionnels et les industries au Maroc.",
 
   address: {
     /**

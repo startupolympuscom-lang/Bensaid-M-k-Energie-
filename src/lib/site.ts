@@ -30,4 +30,4 @@ export function absoluteUrl(path = "/"): string {
 }
 
 /** Used for sitemap <lastmod>. Update when the content changes significantly. */
-export const contentLastUpdated = "2026-11-15";
+export const contentLastUpdated = "2026-12-12";
